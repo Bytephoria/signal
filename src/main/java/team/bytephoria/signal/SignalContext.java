@@ -2,7 +2,7 @@ package team.bytephoria.signal;
 
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.List;
@@ -21,7 +21,6 @@ public final class SignalContext {
     private SignalContext(final @NotNull Map<String, String> placeholders) {
         this.empty = placeholders.isEmpty();
 
-        // potencia de 2 con al menos 4x huecos: casi no hay colisiones
         final int capacity = Integer.highestOneBit(Math.max(1, placeholders.size()) * 4 - 1) << 1;
         this.keys = new String[capacity];
         this.values = new String[capacity];
@@ -73,7 +72,7 @@ public final class SignalContext {
         }
 
         final int length = raw.length();
-        StringBuilder output = null; // solo se crea si hay algo que reemplazar
+        StringBuilder output = null;
         int copied = 0;
 
         do {
@@ -89,7 +88,7 @@ public final class SignalContext {
                     open = end;
                     hash = 0;
                 } else {
-                    hash = 31 * hash + current; // igual que String.hashCode
+                    hash = 31 * hash + current;
                 }
             }
 
@@ -164,7 +163,7 @@ public final class SignalContext {
         }
 
         public @NotNull SignalContext build() {
-            return new SignalContext(this.placeholders); // la tabla ya es una copia
+            return new SignalContext(this.placeholders);
         }
     }
 }
