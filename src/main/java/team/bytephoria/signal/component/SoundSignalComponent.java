@@ -1,7 +1,7 @@
 package team.bytephoria.signal.component;
 
+import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.sound.Sound;
-import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import team.bytephoria.signal.SignalComponent;
 import team.bytephoria.signal.SignalContext;
@@ -23,7 +23,7 @@ public final class SoundSignalComponent implements SignalComponent {
     }
 
     @Override
-    public void apply(final @NotNull Player player, final @NotNull SignalContext context) {
-        player.playSound(this.sound);
+    public void apply(final @NotNull Audience audience, final @NotNull SignalContext context) {
+        audience.playSound(this.sound);
     }
 }

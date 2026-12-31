@@ -1,8 +1,8 @@
 package team.bytephoria.signal.component;
 
+import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.title.Title;
-import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import team.bytephoria.signal.SignalContext;
@@ -43,7 +43,7 @@ public final class TitleSignalMessage extends TextSignalMessage {
     }
 
     @Override
-    public void apply(final @NotNull Player player, final @NotNull SignalContext context) {
+    public void apply(final @NotNull Audience audience, final @NotNull SignalContext context) {
         final Component titleComponent = this.title == null
                 ? Component.empty()
                 : super.render(this.title, context);
@@ -53,6 +53,6 @@ public final class TitleSignalMessage extends TextSignalMessage {
                 : super.render(this.subtitle, context);
 
         final Title.Times times = Title.Times.times(this.fadeIn, this.stay, this.fadeOut);
-        player.showTitle(Title.title(titleComponent, subtitleComponent, times));
+        audience.showTitle(Title.title(titleComponent, subtitleComponent, times));
     }
 }

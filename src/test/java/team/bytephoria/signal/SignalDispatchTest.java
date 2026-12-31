@@ -1,6 +1,6 @@
 package team.bytephoria.signal;
 
-import org.bukkit.entity.Player;
+import net.kyori.adventure.audience.Audience;
 import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.Test;
 
@@ -74,12 +74,12 @@ class SignalDispatchTest {
     private record StubComponent(SignalType type) implements SignalComponent {
 
         @Override
-            public @NotNull SignalType type() {
-                return this.type;
-            }
-
-            @Override
-            public void apply(final @NotNull Player player, final @NotNull SignalContext context) {
-            }
+        public @NotNull SignalType type() {
+            return this.type;
         }
+
+        @Override
+        public void apply(final @NotNull Audience audience, final @NotNull SignalContext context) {
+        }
+    }
 }

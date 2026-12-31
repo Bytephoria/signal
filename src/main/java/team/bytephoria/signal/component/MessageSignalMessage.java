@@ -1,6 +1,6 @@
 package team.bytephoria.signal.component;
 
-import org.bukkit.entity.Player;
+import net.kyori.adventure.audience.Audience;
 import org.jetbrains.annotations.NotNull;
 import team.bytephoria.signal.SignalContext;
 import team.bytephoria.signal.SignalType;
@@ -26,9 +26,9 @@ public final class MessageSignalMessage extends TextSignalMessage {
     }
 
     @Override
-    public void apply(final @NotNull Player player, final @NotNull SignalContext context) {
+    public void apply(final @NotNull Audience audience, final @NotNull SignalContext context) {
         for (final String line : this.lines) {
-            player.sendMessage(super.render(line, context));
+            audience.sendMessage(super.render(line, context));
         }
     }
 }

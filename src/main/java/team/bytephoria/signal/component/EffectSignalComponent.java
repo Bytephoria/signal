@@ -1,5 +1,6 @@
 package team.bytephoria.signal.component;
 
+import net.kyori.adventure.audience.Audience;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -38,7 +39,9 @@ public final class EffectSignalComponent implements SignalComponent {
     }
 
     @Override
-    public void apply(final @NotNull Player player, final @NotNull SignalContext context) {
-        player.addPotionEffect(new PotionEffect(this.effectType, this.duration, this.amplifier, this.ambient, this.particles));
+    public void apply(final @NotNull Audience audience, final @NotNull SignalContext context) {
+        if (audience instanceof Player player) {
+            player.addPotionEffect(new PotionEffect(this.effectType, this.duration, this.amplifier, this.ambient, this.particles));
+        }
     }
 }

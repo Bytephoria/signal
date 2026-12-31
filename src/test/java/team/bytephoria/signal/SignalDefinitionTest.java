@@ -1,6 +1,6 @@
 package team.bytephoria.signal;
 
-import org.bukkit.entity.Player;
+import net.kyori.adventure.audience.Audience;
 import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.Test;
 
@@ -58,7 +58,7 @@ class SignalDefinitionTest {
         }
 
         @Override
-        public void apply(final @NotNull Player player, final @NotNull SignalContext context) {
+        public void apply(final @NotNull Audience audience, final @NotNull SignalContext context) {
         }
     }
 }

@@ -9,6 +9,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+/**
+ * Immutable placeholder context used when rendering text-based signal components.
+ *
+ * <p>Placeholders are resolved by replacing tokens in the form {@code {key}} with the value
+ * associated with that key. Unknown placeholders are left untouched.
+ */
 public final class SignalContext {
 
     private static final SignalContext EMPTY = new SignalContext(Map.of());
@@ -37,22 +43,54 @@ public final class SignalContext {
         }
     }
 
+    /**
+     * Returns a shared empty context with no placeholders.
+     *
+     * @return an empty signal context
+     */
     public static @NotNull SignalContext empty() {
         return EMPTY;
     }
 
+    /**
+     * Creates a context containing a single placeholder.
+     *
+     * @param key the placeholder key (without braces)
+     * @param value the value to substitute for the key
+     * @return a new context with the given placeholder
+     */
     public static @NotNull SignalContext of(final @NotNull String key, final @NotNull String value) {
         return builder().placeholder(key, value).build();
     }
 
+    /**
+     * Creates a context from alternating key/value pairs.
+     *
+     * <p>The arguments are read in {@code key, value, key, value...} order. If the array has
+     * an odd length, the trailing key is ignored.
+     *
+     * @param placeholders alternating placeholder keys and values
+     * @return a new context containing the provided placeholders
+     */
     public static @NotNull SignalContext of(final @NotNull String @NotNull ... placeholders) {
         return builder().placeholders(placeholders).build();
     }
 
+    /**
+     * Creates a context from a placeholder map.
+     *
+     * @param placeholders the placeholder keys and values
+     * @return a new context containing the provided placeholders
+     */
     public static @NotNull SignalContext of(final @NotNull Map<String, String> placeholders) {
         return builder().placeholders(placeholders).build();
     }
 
+    /**
+     * Creates a new builder for composing a {@link SignalContext}.
+     *
+     * @return a new context builder
+     */
     public static @NotNull Builder builder() {
         return new Builder();
     }
@@ -61,6 +99,16 @@ public final class SignalContext {
         return hash ^ (hash >>> 16);
     }
 
+    /**
+     * Resolves placeholder tokens in a raw string.
+     *
+     * <p>Tokens use the {@code {key}} format. When a token matches a known placeholder key,
+     * it is replaced with its value. Unknown tokens and malformed/unclosed braces are left
+     * as-is.
+     *
+     * @param raw the raw input string
+     * @return the resolved string, or the original string when no replacements are needed
+     */
     public @NotNull String resolve(final @NotNull String raw) {
         if (this.empty) {
             return raw;
@@ -129,6 +177,15 @@ public final class SignalContext {
             this.placeholders = new HashMap<>();
         }
 
+        /**
+         * Adds alternating key/value placeholder pairs.
+         *
+         * <p>Arguments are read in {@code key, value, key, value...} order. If the array has
+         * an odd length, the trailing key is ignored.
+         *
+         * @param placeholders alternating placeholder keys and values
+         * @return this builder
+         */
         @Contract("_ -> this")
         public @NotNull Builder placeholders(final @NotNull String @NotNull ... placeholders) {
             final int arrayLength = placeholders.length;
@@ -139,29 +196,60 @@ public final class SignalContext {
             return this;
         }
 
+        /**
+         * Adds alternating key/value placeholder pairs from a list.
+         *
+         * @param placeholders alternating placeholder keys and values
+         * @return this builder
+         */
         @Contract("_ -> this")
         public @NotNull Builder placeholders(final @NotNull List<String> placeholders) {
             return this.placeholders(placeholders.toArray(String[]::new));
         }
 
+        /**
+         * Adds all placeholder entries from the given map.
+         *
+         * @param placeholders the placeholder keys and values
+         * @return this builder
+         */
         @Contract("_ -> this")
         public @NotNull Builder placeholders(final @NotNull Map<String, String> placeholders) {
             this.placeholders.putAll(placeholders);
             return this;
         }
 
+        /**
+         * Adds or replaces a placeholder value.
+         *
+         * @param key the placeholder key (without braces)
+         * @param value the value to substitute for the key
+         * @return this builder
+         */
         @Contract("_, _ -> this")
         public @NotNull Builder placeholder(final @NotNull String key, final @NotNull String value) {
             this.placeholders.put(key, value);
             return this;
         }
 
+        /**
+         * Adds or replaces a placeholder value using an integer.
+         *
+         * @param key the placeholder key (without braces)
+         * @param value the integer value to substitute for the key
+         * @return this builder
+         */
         @Contract("_, _ -> this")
         public @NotNull Builder placeholder(final @NotNull String key, final int value) {
             this.placeholders.put(key, Integer.toString(value));
             return this;
         }
 
+        /**
+         * Builds an immutable {@link SignalContext} with the configured placeholders.
+         *
+         * @return a new signal context
+         */
         public @NotNull SignalContext build() {
             return new SignalContext(this.placeholders);
         }
