@@ -83,10 +83,10 @@ repositories {
 
 dependencies {
   // Core only: build SignalDefinitions by hand, no Configurate dependency
-  implementation("com.github.Bytephoria.signal:signal:v1.0.0")
+  implementation("com.github.Bytephoria.signal:signal:v1.1.0")
 
   // Config-driven signal definitions (includes signal transitively)
-  implementation("com.github.Bytephoria.signal:configurate:v1.0.0")
+  implementation("com.github.Bytephoria.signal:configurate:v1.1.0")
 
   // Pick the loader for your format
   implementation("org.spongepowered:configurate-yaml:4.2.0")
