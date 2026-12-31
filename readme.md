@@ -50,7 +50,7 @@ GSON) depending on which loader you plug into it.
 
 - Composite signal types out of the box: `message`, `action-bar`, `title`, `sound`, `effect`.
 - Dot-notation paths (`companion.summon-success`) resolved against arbitrarily nested config, with no fixed schema depth.
-- Fluent `SignalDispatch`. Send every configured type, `.only(...)` a subset, `.without(...)` an exclusion, to one player or a whole collection.
+- Fluent `SignalDispatch`. Send every configured type, `.only(...)` a subset, `.without(...)` an exclusion, to one player or a collection.
 - `SignalContext` placeholder resolution, decoupled from any specific player/menu context.
 - Pluggable text rendering via `Serializer`. MiniMessage, legacy `&` codes, plain text, or your own implementation.
 - Framework-agnostic core. Build `SignalDefinition`s programmatically with zero dependency on Configurate.
@@ -118,10 +118,24 @@ final SignalManager signalManager = SignalManager.builder()
         .build();
 
 signalManager.of("companion.summon-success")
-    .context(SignalContext.builder()
-        .placeholder("companion", companion.displayName())
-        .build())
+        .context(SignalContext.of("companion", companion.displayName()))
         .send(player);
+```
+
+For more control, resolve a dispatch and filter it:
+
+```java
+final SignalDispatch dispatch = signalManager.of("companion.summon-success");
+if (dispatch.isMissing()) {
+    return;
+}
+
+dispatch.context(SignalContext.of("companion", companion.displayName()))
+        .only(SignalType.MESSAGE, SignalType.SOUND)
+        .send(player);
+
+// also available: signalManager.contains(path)
+// and: signalManager.send(players, path, context)
 ```
 
 ---
