@@ -15,7 +15,7 @@
   </a>
 </p>
 
-**signal** is a config-driven, extensible library for dispatching player feedback on the
+**signal** is a config-driven, extensible library for dispatching feedback to Adventure audiences on the
 **Bukkit API**. It turns a single path (`companion.summon-success`) into a composite burst of
 feedback: chat message, actionbar, title, sound, potion effect, sent all at once or filtered
 down to exactly the pieces a caller needs.
@@ -24,7 +24,7 @@ down to exactly the pieces a caller needs.
 
 ## Overview
 
-signal focuses on doing one thing well: letting a plugin say "send the player this feedback"
+signal focuses on doing one thing well: letting a plugin say "send this feedback"
 without hardcoding *which* channels that feedback travels through. The core module has **no
 dependency on Configurate or any config format**. It's built purely against Bukkit/Paper, so you
 can construct `SignalDefinition`s by hand, from a database, or from any source you want. Config
@@ -50,8 +50,9 @@ GSON) depending on which loader you plug into it.
 
 - Composite signal types out of the box: `message`, `action-bar`, `title`, `sound`, `effect`.
 - Dot-notation paths (`companion.summon-success`) resolved against arbitrarily nested config, with no fixed schema depth.
-- Fluent `SignalDispatch`. Send every configured type, `.only(...)` a subset, `.without(...)` an exclusion, to one player or a collection.
+- Fluent `SignalDispatch`. Send every configured type, `.only(...)` a subset, `.without(...)` an exclusion, to one audience or a collection.
 - `SignalContext` placeholder resolution, decoupled from any specific player/menu context.
+- Typed component access via `definition.component(type, ComponentClass.class)` when you need to inspect or reuse a concrete component.
 - Pluggable text rendering via `Serializer`. MiniMessage, legacy `&` codes, plain text, or your own implementation.
 - Framework-agnostic core. Build `SignalDefinition`s programmatically with zero dependency on Configurate.
 - Optional `configurate` module for config-driven definitions via recursive `ConfigurationNode` tree walking, format-agnostic (YAML, HOCON, JSON...).
@@ -135,7 +136,16 @@ dispatch.context(SignalContext.of("companion", companion.displayName()))
         .send(player);
 
 // also available: signalManager.contains(path)
-// and: signalManager.send(players, path, context)
+// and: signalManager.send(audiences, path, context)
+```
+
+If you need direct access to a concrete component:
+
+```java
+definition.component(SignalType.MESSAGE, MessageSignalMessage.class)
+        .ifPresent(message -> {
+            // use the concrete component directly
+        });
 ```
 
 ---
@@ -154,7 +164,7 @@ Please follow the existing code style:
 
 ### Library Philosophy
 
-signal is designed to be a **general-purpose** player feedback dispatcher, not a menu framework
+signal is designed to be a **general-purpose** feedback dispatcher, not a menu framework
 or a plugin-specific tool.
 Pull requests that push the library toward a specific use case, such as inventory/GUI rendering,
 event hooks, or a hard dependency on a single config format, will be automatically rejected;
