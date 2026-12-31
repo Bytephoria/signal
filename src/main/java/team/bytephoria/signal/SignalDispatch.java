@@ -45,12 +45,17 @@ public final class SignalDispatch {
             return this;
         }
 
+        if (types.length == 0) {
+            this.only = EnumSet.noneOf(SignalType.class);
+            return this;
+        }
+
         this.only = EnumSet.copyOf(Arrays.asList(types));
         return this;
     }
 
     public SignalDispatch without(final @NotNull SignalType @NotNull ... types) {
-        if (this.definition == null) {
+        if (this.definition == null || types.length == 0) {
             return this;
         }
 
