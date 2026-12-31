@@ -27,27 +27,29 @@ public final class SignalContext {
             return raw;
         }
 
-        final char[] chars = raw.toCharArray();
-        final StringBuilder output = new StringBuilder(chars.length);
+        final int length = raw.length();
+        final StringBuilder output = new StringBuilder(length);
 
         int i = 0;
-        while (i < chars.length) {
-            if (chars[i] != '{') {
-                output.append(chars[i++]);
+        while (i < length) {
+            final char current = raw.charAt(i);
+            if (current != '{') {
+                output.append(current);
+                i++;
                 continue;
             }
 
             final int start = ++i;
-            while (i < chars.length && chars[i] != '}') {
+            while (i < length && raw.charAt(i) != '}') {
                 i++;
             }
 
-            if (i >= chars.length) {
-                output.append(chars, start - 1, chars.length - start + 1);
+            if (i >= length) {
+                output.append(raw, start - 1, length);
                 break;
             }
 
-            final String key = new String(chars, start, i - start);
+            final String key = raw.substring(start, i);
             final String value = this.placeholders.get(key);
 
             if (value != null) {

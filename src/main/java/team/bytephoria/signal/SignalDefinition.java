@@ -5,6 +5,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
@@ -17,7 +18,7 @@ public final class SignalDefinition {
             final @NotNull String path,
             final @NotNull Map<SignalType, SignalComponent> components
     ) {
-        this.path = path;
+        this.path = Objects.requireNonNull(path, "path");
         this.components = Map.copyOf(components);
     }
 

@@ -17,7 +17,7 @@ public final class MessageSignalMessage extends TextSignalMessage {
             final @NotNull List<String> lines
     ) {
         super(serializer);
-        this.lines = lines;
+        this.lines = List.copyOf(lines);
     }
 
     @Override

@@ -4,6 +4,7 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Collection;
 import java.util.Map;
 import java.util.Objects;
 
@@ -27,12 +28,24 @@ public final class SignalManager {
         return SignalDispatch.of(definition);
     }
 
+    public boolean contains(final @NotNull String path) {
+        return this.definitions.containsKey(path);
+    }
+
     public void send(final @NotNull Player player, final @NotNull String path) {
         this.of(path).send(player);
     }
 
     public void send(final @NotNull Player player, final @NotNull String path, final @NotNull SignalContext context) {
         this.of(path).context(context).send(player);
+    }
+
+    public void send(final @NotNull Collection<? extends Player> players, final @NotNull String path) {
+        this.of(path).send(players);
+    }
+
+    public void send(final @NotNull Collection<? extends Player> players, final @NotNull String path, final @NotNull SignalContext context) {
+        this.of(path).context(context).send(players);
     }
 
     public static final class Builder {
