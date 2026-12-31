@@ -7,6 +7,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.EnumSet;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -35,8 +36,8 @@ public final class SignalDispatch {
         return new SignalDispatch(null, path);
     }
 
-    public SignalDispatch context(SignalContext context) {
-        this.context = context;
+    public SignalDispatch context(final @NotNull SignalContext context) {
+        this.context = Objects.requireNonNull(context, "context");
         return this;
     }
 

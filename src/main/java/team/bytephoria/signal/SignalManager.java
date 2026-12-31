@@ -26,11 +26,11 @@ public final class SignalManager {
         return SignalDispatch.of(definition);
     }
 
-    public void send(final @NotNull Player player, String path) {
+    public void send(final @NotNull Player player, final @NotNull String path) {
         this.of(path).send(player);
     }
 
-    public void send(final @NotNull Player player, String path, SignalContext context) {
+    public void send(final @NotNull Player player, final @NotNull String path, final @NotNull SignalContext context) {
         this.of(path).context(context).send(player);
     }
 
