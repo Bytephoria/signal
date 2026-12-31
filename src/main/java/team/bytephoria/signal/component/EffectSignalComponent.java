@@ -3,9 +3,7 @@ package team.bytephoria.signal.component;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-
 import org.jetbrains.annotations.NotNull;
-import org.jspecify.annotations.NonNull;
 import team.bytephoria.signal.SignalComponent;
 import team.bytephoria.signal.SignalContext;
 import team.bytephoria.signal.SignalType;
@@ -19,11 +17,11 @@ public final class EffectSignalComponent implements SignalComponent {
     private final boolean particles;
 
     public EffectSignalComponent(
-        final @NotNull PotionEffectType effectType,
-        final int duration,
-        final int amplifier,
-        final boolean ambient,
-        final boolean particles
+            final @NotNull PotionEffectType effectType,
+            final int duration,
+            final int amplifier,
+            final boolean ambient,
+            final boolean particles
     ) {
         this.effectType = effectType;
         this.duration = duration;
@@ -33,7 +31,7 @@ public final class EffectSignalComponent implements SignalComponent {
     }
 
     @Override
-    public @NonNull SignalType type() {
+    public @NotNull SignalType type() {
         return SignalType.EFFECT;
     }
 

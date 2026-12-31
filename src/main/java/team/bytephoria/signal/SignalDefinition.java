@@ -18,7 +18,7 @@ public final class SignalDefinition {
             final @NotNull Map<SignalType, SignalComponent> components
     ) {
         this.path = path;
-        this.components = components;
+        this.components = Map.copyOf(components);
     }
 
     public String path() {

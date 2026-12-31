@@ -2,7 +2,6 @@ package team.bytephoria.signal.component;
 
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
-import org.jspecify.annotations.NonNull;
 import team.bytephoria.signal.SignalContext;
 import team.bytephoria.signal.SignalType;
 import team.bytephoria.signal.serializer.Serializer;
@@ -22,7 +21,7 @@ public final class MessageSignalMessage extends TextSignalMessage {
     }
 
     @Override
-    public @NonNull SignalType type() {
+    public @NotNull SignalType type() {
         return SignalType.MESSAGE;
     }
 

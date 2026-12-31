@@ -2,9 +2,7 @@ package team.bytephoria.signal.component;
 
 import net.kyori.adventure.sound.Sound;
 import org.bukkit.entity.Player;
-
 import org.jetbrains.annotations.NotNull;
-import org.jspecify.annotations.NonNull;
 import team.bytephoria.signal.SignalComponent;
 import team.bytephoria.signal.SignalContext;
 import team.bytephoria.signal.SignalType;
@@ -12,12 +10,13 @@ import team.bytephoria.signal.SignalType;
 public final class SoundSignalComponent implements SignalComponent {
 
     private final Sound sound;
+
     public SoundSignalComponent(final @NotNull Sound sound) {
         this.sound = sound;
     }
 
     @Override
-    public @NonNull SignalType type() {
+    public @NotNull SignalType type() {
         return SignalType.SOUND;
     }
 

@@ -5,7 +5,6 @@ import net.kyori.adventure.title.Title;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
 import team.bytephoria.signal.SignalContext;
 import team.bytephoria.signal.SignalType;
 import team.bytephoria.signal.serializer.Serializer;
@@ -38,7 +37,7 @@ public final class TitleSignalMessage extends TextSignalMessage {
     }
 
     @Override
-    public @NonNull SignalType type() {
+    public @NotNull SignalType type() {
         return SignalType.TITLE;
     }
 
