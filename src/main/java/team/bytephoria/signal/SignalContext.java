@@ -1,8 +1,10 @@
 package team.bytephoria.signal;
 
+import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public final class SignalContext {
@@ -66,6 +68,38 @@ public final class SignalContext {
 
         private Builder() {
             this.placeholders = new HashMap<>();
+        }
+
+        @Contract("_ -> this")
+        public Builder placeholders(final @NotNull String @NotNull ... placeholders) {
+            final int arrayLength = placeholders.length;
+            if (arrayLength == 0) {
+                return this;
+            }
+
+            for (int i = 0; i < arrayLength; i += 2) {
+                final int nextIndex = i + 1;
+                if (nextIndex >= arrayLength) {
+                    break;
+                }
+
+                final String key = placeholders[i];
+                final String value = placeholders[nextIndex];
+                this.placeholders.put(key, value);
+            }
+
+            return this;
+        }
+
+        @Contract("_ -> this")
+        public Builder placeholders(final @NotNull List<String> placeholders) {
+            return this.placeholders(placeholders.toArray(String[]::new));
+        }
+
+        @Contract("_ -> this")
+        public Builder placeholders(final @NotNull Map<String, String> placeholders) {
+            this.placeholders.putAll(placeholders);
+            return this;
         }
 
         public Builder placeholder(final @NotNull String key, final @NotNull String value) {
