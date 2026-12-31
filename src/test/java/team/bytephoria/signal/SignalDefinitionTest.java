@@ -37,6 +37,8 @@ class SignalDefinitionTest {
                 .component(new StubComponent(SignalType.MESSAGE))
                 .build();
 
+        assertTrue(definition.has(SignalType.SOUND));
+        assertTrue(definition.has(SignalType.MESSAGE));
         assertTrue(definition.component(SignalType.SOUND).isPresent());
         assertTrue(definition.component(SignalType.MESSAGE).isPresent());
         assertEquals(2, definition.types().size());

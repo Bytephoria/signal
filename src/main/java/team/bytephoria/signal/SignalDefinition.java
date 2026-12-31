@@ -26,6 +26,10 @@ public final class SignalDefinition {
         return this.path;
     }
 
+    public boolean has(final @NotNull SignalType type) {
+        return this.components.containsKey(type);
+    }
+
     public @NotNull Optional<SignalComponent> component(final @NotNull SignalType type) {
         return Optional.ofNullable(this.components.get(type));
     }

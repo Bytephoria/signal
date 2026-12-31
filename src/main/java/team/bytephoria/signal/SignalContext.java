@@ -42,6 +42,18 @@ public final class SignalContext {
         return EMPTY;
     }
 
+    public static @NotNull SignalContext of(final @NotNull String key, final @NotNull String value) {
+        return builder().placeholder(key, value).build();
+    }
+
+    public static @NotNull SignalContext of(final @NotNull String @NotNull ... placeholders) {
+        return builder().placeholders(placeholders).build();
+    }
+
+    public static @NotNull SignalContext of(final @NotNull Map<String, String> placeholders) {
+        return builder().placeholders(placeholders).build();
+    }
+
     public static @NotNull Builder builder() {
         return new Builder();
     }

@@ -373,4 +373,23 @@ class SignalContextTest {
             assertEquals(expected, context.resolve(raw), () -> "raw=" + raw + " map=" + placeholders);
         }
     }
+
+    @Nested
+    class Factories {
+
+        @Test
+        void ofSinglePair() {
+            assertEquals("Steve", SignalContext.of("name", "Steve").resolve("{name}"));
+        }
+
+        @Test
+        void ofVarargsPairs() {
+            assertEquals("Steve/admin", SignalContext.of("name", "Steve", "role", "admin").resolve("{name}/{role}"));
+        }
+
+        @Test
+        void ofMap() {
+            assertEquals("Steve", SignalContext.of(Map.of("name", "Steve")).resolve("{name}"));
+        }
+    }
 }

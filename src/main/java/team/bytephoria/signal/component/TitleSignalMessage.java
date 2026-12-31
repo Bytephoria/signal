@@ -10,6 +10,7 @@ import team.bytephoria.signal.SignalType;
 import team.bytephoria.signal.serializer.Serializer;
 
 import java.time.Duration;
+import java.util.Objects;
 
 public final class TitleSignalMessage extends TextSignalMessage {
 
@@ -31,9 +32,9 @@ public final class TitleSignalMessage extends TextSignalMessage {
         super(serializer);
         this.title = title;
         this.subtitle = subtitle;
-        this.fadeIn = fadeIn;
-        this.stay = stay;
-        this.fadeOut = fadeOut;
+        this.fadeIn = Objects.requireNonNull(fadeIn, "fadeIn");
+        this.stay = Objects.requireNonNull(stay, "stay");
+        this.fadeOut = Objects.requireNonNull(fadeOut, "fadeOut");
     }
 
     @Override

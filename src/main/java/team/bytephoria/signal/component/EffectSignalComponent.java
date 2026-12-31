@@ -8,6 +8,8 @@ import team.bytephoria.signal.SignalComponent;
 import team.bytephoria.signal.SignalContext;
 import team.bytephoria.signal.SignalType;
 
+import java.util.Objects;
+
 public final class EffectSignalComponent implements SignalComponent {
 
     private final PotionEffectType effectType;
@@ -23,7 +25,7 @@ public final class EffectSignalComponent implements SignalComponent {
             final boolean ambient,
             final boolean particles
     ) {
-        this.effectType = effectType;
+        this.effectType = Objects.requireNonNull(effectType, "effectType");
         this.duration = duration;
         this.amplifier = amplifier;
         this.ambient = ambient;

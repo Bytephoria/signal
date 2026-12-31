@@ -72,6 +72,10 @@ public final class SignalDispatch {
         return this;
     }
 
+    public boolean isMissing() {
+        return this.definition == null;
+    }
+
     public @Nullable String missingPath() {
         return this.missingPath;
     }

@@ -6,12 +6,14 @@ import team.bytephoria.signal.SignalComponent;
 import team.bytephoria.signal.SignalContext;
 import team.bytephoria.signal.serializer.Serializer;
 
+import java.util.Objects;
+
 public abstract class TextSignalMessage implements SignalComponent {
 
     private final Serializer serializer;
 
     public TextSignalMessage(final @NotNull Serializer serializer) {
-        this.serializer = serializer;
+        this.serializer = Objects.requireNonNull(serializer, "serializer");
     }
 
     // Helper

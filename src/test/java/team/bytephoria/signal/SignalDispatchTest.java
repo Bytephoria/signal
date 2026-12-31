@@ -6,7 +6,10 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SignalDispatchTest {
 
@@ -14,7 +17,16 @@ class SignalDispatchTest {
     void missingDispatchExposesPath() {
         final SignalDispatch dispatch = SignalDispatch.failed("missing.path");
 
+        assertTrue(dispatch.isMissing());
         assertEquals("missing.path", dispatch.missingPath());
+    }
+
+    @Test
+    void presentDispatchIsNotMissing() {
+        final SignalDispatch dispatch = SignalDispatch.of(SignalDefinition.builder("demo").build());
+
+        assertFalse(dispatch.isMissing());
+        assertNull(dispatch.missingPath());
     }
 
     @Test
