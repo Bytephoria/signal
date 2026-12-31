@@ -102,12 +102,14 @@ public final class SignalContext {
             return this;
         }
 
-        public Builder placeholder(final @NotNull String key, final @NotNull String value) {
+        @Contract("_, _ -> this")
+        public @NotNull Builder placeholder(final @NotNull String key, final @NotNull String value) {
             this.placeholders.put(key, value);
             return this;
         }
 
-        public Builder placeholder(final @NotNull String key, final int value) {
+        @Contract("_, _ -> this")
+        public @NotNull Builder placeholder(final @NotNull String key, final int value) {
             this.placeholders.put(key, Integer.toString(value));
             return this;
         }

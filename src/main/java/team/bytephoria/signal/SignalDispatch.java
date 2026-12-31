@@ -1,6 +1,7 @@
 package team.bytephoria.signal;
 
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -36,12 +37,14 @@ public final class SignalDispatch {
         return new SignalDispatch(null, path);
     }
 
-    public SignalDispatch context(final @NotNull SignalContext context) {
+    @Contract("_ -> this")
+    public @NotNull SignalDispatch context(final @NotNull SignalContext context) {
         this.context = Objects.requireNonNull(context, "context");
         return this;
     }
 
-    public SignalDispatch only(final @Nullable SignalType @NotNull ... types) {
+    @Contract("_ -> this")
+    public @NotNull SignalDispatch only(final @NotNull SignalType @NotNull ... types) {
         if (this.definition == null) {
             return this;
         }
@@ -55,7 +58,8 @@ public final class SignalDispatch {
         return this;
     }
 
-    public SignalDispatch without(final @NotNull SignalType @NotNull ... types) {
+    @Contract("_ -> this")
+    public @NotNull SignalDispatch without(final @NotNull SignalType @NotNull ... types) {
         if (this.definition == null || types.length == 0) {
             return this;
         }

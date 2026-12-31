@@ -1,5 +1,6 @@
 package team.bytephoria.signal;
 
+import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.EnumMap;
@@ -45,7 +46,8 @@ public final class SignalDefinition {
             this.path = path;
         }
 
-        public Builder component(final @NotNull SignalComponent component) {
+        @Contract("_ -> this")
+        public @NotNull Builder component(final @NotNull SignalComponent component) {
             this.components.put(component.type(), component);
             return this;
         }

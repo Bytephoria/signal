@@ -1,6 +1,7 @@
 package team.bytephoria.signal;
 
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
@@ -42,7 +43,8 @@ public final class SignalManager {
             this.signalSource = null;
         }
 
-        public Builder source(final @NotNull SignalSource source) {
+        @Contract("_ -> this")
+        public @NotNull Builder source(final @NotNull SignalSource source) {
             this.signalSource = source;
             return this;
         }
